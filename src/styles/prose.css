@@ -114,6 +114,25 @@
 	font-weight: 600;
 }
 
+/*
+ * A colour chip beside a colour value, set per use with --swatch. The border keeps chips that match
+ * the paper visible. The value beside it carries the meaning, so the chip is hidden from screen readers.
+ */
+.prose .swatch {
+	display: inline-block;
+	width: 0.9em;
+	height: 0.9em;
+	margin-inline-end: 0.4em;
+	vertical-align: -0.1em;
+	border: 1px solid var(--muted);
+	background: var(--swatch);
+}
+
+/* Keeps a chip on the same line as its value. */
+.prose td:has(> .swatch) {
+	white-space: nowrap;
+}
+
 /* Footnote references in the text. */
 .prose sup {
 	line-height: 0;
