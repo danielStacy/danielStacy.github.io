@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en-AU">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Contrast mockup: light and dark themes</title>
+		<!--
+			A side-by-side specimen of the site's colours, grain and type, for checking contrast in GIMP.
+			It loads the real tokens, so it stays in step with src/styles/. Serve it from the repository
+			root (fonts don't load over file://):  python3 -m http.server  then open
+			http://localhost:8000/design/contrast-mockup.html
+		-->
+		<link rel="stylesheet" href="../src/styles/global.css" />
+		<link rel="stylesheet" href="../src/styles/prose.css" />
+		<style>
+			@font-face {
+				font-family: 'Libre Caslon Text';
+				font-weight: 400;
+				src: url('../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2')
+					format('woff2');
+			}
+			@font-face {
+				font-family: 'Libre Caslon Text';
+				font-weight: 400;
+				font-style: italic;
+				src: url('../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-italic.woff2')
+					format('woff2');
+			}
+			@font-face {
+				font-family: 'Libre Caslon Text';
+				font-weight: 700;
+				src: url('../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-700-normal.woff2')
+					format('woff2');
+			}
+			@font-face {
+				font-family: 'IBM Plex Sans Variable';
+				font-weight: 100 700;
+				src: url('../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')
+					format('woff2-variations');
+			}
+			@font-face {
+				font-family: 'Playfair Display';
+				font-weight: 800;
+				src: url('../node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2')
+					format('woff2');
+			}
+
+			body {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				min-height: 100vh;
+				background: none;
+			}
+
+			/*
+			 * Each pane forces its own theme. Both set the grain explicitly, so the light pane stays light
+			 * even when the system is in dark mode.
+			 */
+			.pane {
+				padding: 2.5rem 2rem 3rem;
+				background-color: var(--paper);
+				background-image: var(--paper-grain);
+				color: var(--ink);
+			}
+
+			.pane--light {
+				color-scheme: light;
+				--paper-base-grain: var(--grain-fine);
+				--paper-grain: var(--grain-scattered), var(--paper-base-grain);
+				--ink-grain: var(--grain-coarse);
+			}
+
+			.pane--dark {
+				color-scheme: dark;
+				--paper-base-grain: var(--grain-coarse-dark);
+				--paper-grain: var(--grain-scattered-dark), var(--paper-base-grain);
+				--ink-grain: var(--grain-fine-dark);
+			}
+
+			.wordmark {
+				font-family: 'Playfair Display', var(--serif);
+				font-size: 3.5rem;
+				font-weight: 800;
+				letter-spacing: -0.02em;
+				line-height: 1;
+				color: transparent;
+				background-color: var(--ink);
+				background-image: var(--ink-grain);
+				-webkit-background-clip: text;
+				background-clip: text;
+			}
+
+			.tagline {
+				margin-top: 0.5rem;
+				font-style: italic;
+				color: var(--muted);
+			}
+
+			nav {
+				margin-top: 1.5rem;
+				border-block: 1px solid var(--ink);
+			}
+
+			nav ul {
+				display: flex;
+				gap: 1.25rem;
+				margin: 0;
+				padding: 0.6rem 0;
+				list-style: none;
+				font-family: var(--sans);
+				font-size: 0.8rem;
+				font-weight: 600;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+			}
+
+			nav [aria-current] {
+				text-decoration: underline;
+				text-decoration-color: var(--accent);
+				text-decoration-thickness: 2px;
+				text-underline-offset: 0.4em;
+			}
+
+			.article {
+				margin-top: 2rem;
+			}
+
+			.article h1 {
+				margin-top: 0.4rem;
+				font-size: 2.2rem;
+			}
+
+			.article .meta {
+				margin-top: 0.6rem;
+			}
+
+			.prose {
+				margin-top: 1.5rem;
+				font-size: 1.15rem;
+			}
+
+			.rule {
+				margin: 2rem 0;
+				border: 0;
+				border-top: 1px solid var(--rule);
+			}
+
+			.focus-sample {
+				display: inline-block;
+				font-family: var(--sans);
+				font-size: 0.9rem;
+				outline: 2px solid var(--ink);
+				outline-offset: 3px;
+			}
+
+			.swatches {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 1.25rem 1rem;
+				margin-top: 2rem;
+				font-family: var(--sans);
+				font-size: 0.85rem;
+			}
+
+			.swatches div {
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+			}
+
+			.swatches i {
+				flex: none;
+				width: 2.75rem;
+				height: 2.75rem;
+				border: 1px solid var(--rule);
+				background: var(--c);
+			}
+		</style>
+	</head>
+	<body>
+		<main class="pane pane--light" aria-label="Light theme">
+			<header>
+				<div class="wordmark">Daniel Stacy</div>
+				<p class="tagline">Data analysis on public Australian datasets</p>
+				<nav>
+					<ul>
+						<li aria-current="page">Articles</li>
+						<li>Projects</li>
+						<li>About</li>
+						<li>Resume</li>
+						<li>Contact</li>
+					</ul>
+				</nav>
+			</header>
+			<article class="article">
+				<p class="kicker kicker--accent">Web development</p>
+				<h1>Building this site</h1>
+				<p class="meta">30 November 2026</p>
+				<div class="prose">
+					<p>
+						Building a website comes with the responsibility to make it accessible. I chose
+						<a href="#">WCAG 2.2 AA</a> as the target, and checked the contrast of every colour in
+						both themes.
+					</p>
+				</div>
+			</article>
+			<hr class="rule" />
+			<span class="focus-sample">Focus outline</span>
+			<div class="swatches">
+				<div><i style="--c: var(--ink)"></i>--ink</div>
+				<div><i style="--c: var(--paper)"></i>--paper</div>
+				<div><i style="--c: var(--muted)"></i>--muted</div>
+				<div><i style="--c: var(--rule)"></i>--rule</div>
+				<div><i style="--c: var(--accent)"></i>--accent</div>
+				<div><i style="--c: var(--chart-highlight)"></i>--chart-highlight</div>
+			</div>
+		</main>
+
+		<main class="pane pane--dark" aria-label="Dark theme">
+			<header>
+				<div class="wordmark">Daniel Stacy</div>
+				<p class="tagline">Data analysis on public Australian datasets</p>
+				<nav>
+					<ul>
+						<li aria-current="page">Articles</li>
+						<li>Projects</li>
+						<li>About</li>
+						<li>Resume</li>
+						<li>Contact</li>
+					</ul>
+				</nav>
+			</header>
+			<article class="article">
+				<p class="kicker kicker--accent">Web development</p>
+				<h1>Building this site</h1>
+				<p class="meta">30 November 2026</p>
+				<div class="prose">
+					<p>
+						Building a website comes with the responsibility to make it accessible. I chose
+						<a href="#">WCAG 2.2 AA</a> as the target, and checked the contrast of every colour in
+						both themes.
+					</p>
+				</div>
+			</article>
+			<hr class="rule" />
+			<span class="focus-sample">Focus outline</span>
+			<div class="swatches">
+				<div><i style="--c: var(--ink)"></i>--ink</div>
+				<div><i style="--c: var(--paper)"></i>--paper</div>
+				<div><i style="--c: var(--muted)"></i>--muted</div>
+				<div><i style="--c: var(--rule)"></i>--rule</div>
+				<div><i style="--c: var(--accent)"></i>--accent</div>
+				<div><i style="--c: var(--chart-highlight)"></i>--chart-highlight</div>
+			</div>
+		</main>
+	</body>
+</html>

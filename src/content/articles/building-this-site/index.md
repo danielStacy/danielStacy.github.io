@@ -27,6 +27,16 @@ Building a website comes with the responsibility to make it accessible. I chose 
 - Tables that scroll on phones, yet stay usable from a keyboard.
 - A dark mode that follows the system setting, with a toggle whose animation is switched off for people who prefer reduced motion.
 
+![The site's design in light and dark themes, side by side: the masthead, navigation, an article heading, a paragraph with a link, and swatches of each colour, on grained paper.](./colour-contrast-mockup.png)
+
+| Colour     | Used for                           |                                                                            Light |  Ratio |                                                                             Dark |  Ratio | AA needs | Compliant? |
+| ---------- | ---------------------------------- | -------------------------------------------------------------------------------: | -----: | -------------------------------------------------------------------------------: | -----: | -------: | ---------: |
+| Paper      | Background                         | <span class="swatch" style="--swatch: #faf9f6" aria-hidden="true"></span>#faf9f6 |      — | <span class="swatch" style="--swatch: #121212" aria-hidden="true"></span>#121212 |      — |        — |        Yes |
+| Ink        | Body text, headings, focus outline | <span class="swatch" style="--swatch: #121212" aria-hidden="true"></span>#121212 | 17.7:1 | <span class="swatch" style="--swatch: #faf9f6" aria-hidden="true"></span>#faf9f6 | 17.7:1 |    4.5:1 |        Yes |
+| Muted grey | Dates, intros, the tagline         | <span class="swatch" style="--swatch: #5c5c5c" aria-hidden="true"></span>#5c5c5c |  6.3:1 | <span class="swatch" style="--swatch: #a3a19c" aria-hidden="true"></span>#a3a19c |  7.2:1 |    4.5:1 |        Yes |
+| Ink blue   | Links and tags                     | <span class="swatch" style="--swatch: #1d4e89" aria-hidden="true"></span>#1d4e89 |  7.9:1 | <span class="swatch" style="--swatch: #8db4e2" aria-hidden="true"></span>#8db4e2 |  8.7:1 |    4.5:1 |        Yes |
+| Ochre      | Chart highlights                   | <span class="swatch" style="--swatch: #9a5a12" aria-hidden="true"></span>#9a5a12 |  5.1:1 | <span class="swatch" style="--swatch: #e0a75e" aria-hidden="true"></span>#e0a75e |  8.7:1 |      3:1 |        Yes |
+
 ## Working like an engineering team of one
 
 I worked the way a professional team would, with Git for version control and [continuous integration (CI)](https://www.cisco.com/site/us/en/learn/topics/computing/what-is-ci-cd.html) checking every change:
