@@ -2,7 +2,7 @@
 title: 'Building this website'
 description: 'Building my own website: the decisions behind a small, careful portfolio website.'
 pubDate: 2026-11-27
-tags: ['technical']
+tags: ['technical', 'webdev']
 cover: './cover.png'
 coverAlt: 'This website in both desktop and mobile view'
 ---
