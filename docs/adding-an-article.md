@@ -62,6 +62,7 @@ The allowed tags are listed in `src/content/tags.ts`:
 ```ts
 export const tags = {
 	technical: 'Technical',
+	webdev: 'Web development',
 } as const;
 ```
 
