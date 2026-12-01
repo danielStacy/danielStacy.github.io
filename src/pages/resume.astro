@@ -1,38 +1,65 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 
-// Placeholder details: replace before launch. Date spans take an unspaced en dash (2022–2024), as in
-// the Australian Government Style Manual.
-const experience = [
-	{
-		role: 'Data Analyst',
-		organisation: 'Organisation name',
-		dates: '2024–present',
-		points: [
-			'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-			'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-		],
-	},
-	{
-		role: 'Graduate Analyst',
-		organisation: 'Organisation name',
-		dates: '2022–2024',
-		points: [
-			'Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-			'Duis aute irure dolor in reprehenderit in voluptate velit esse.',
-		],
-	},
-];
-
+// Date spans take an en dash: unspaced between single years (2022–2024), spaced when either side has
+// a space (December 2021 – February 2024), as in the Australian Government Style Manual.
 const education = [
 	{
-		qualification: 'Bachelor of Computer Science',
-		institution: 'University name',
-		dates: '2018–2021',
+		qualification: 'Bachelor of Information Technology, Computer Science',
+		institution: 'Murdoch University',
+		result: 'GPA 3.7 / 4.0',
+		dates: '2026',
+	},
+	{
+		qualification: 'Bachelor of Science, Mathematics and Statistics',
+		institution: 'Murdoch University',
+		result: 'GPA 3.9 / 4.0',
+		dates: '2024',
 	},
 ];
 
-const skills = ['Python', 'pandas', 'SQL', 'Tableau', 'Parquet', 'JavaScript', 'TypeScript'];
+const awards = [
+	{ name: 'Mathematics and Statistics Staff Prize', years: '2024' },
+	{ name: 'Ronald Searcy Prize in Calculus and Matrix Algebra', years: '2023' },
+	{ name: 'Marian Kemp Memorial Prize in Mathematics', years: '2022' },
+	{ name: 'Vice-Chancellor’s Commendation for Academic Excellence', years: '2021, 2024' },
+];
+
+const experience = [
+	{
+		role: 'Dockhand',
+		organisation: 'Team Global Express',
+		dates: 'December 2025 – present',
+		points: [
+			'Sorted and organised high-volume freight, maintaining throughput and accuracy during peak periods.',
+			'Communicated clearly in a fast-paced, multicultural team to maintain safety and accuracy standards.',
+		],
+	},
+	{
+		role: 'Warehouse Assistant',
+		organisation: 'Australian Liquor Marketers',
+		dates: 'December 2021 – February 2024',
+		points: [
+			'Fulfilled high-volume pick orders with a voice-directed warehousing system, keeping accuracy and pace across extended shifts.',
+		],
+	},
+];
+
+const skills = [
+	{
+		group: 'Languages',
+		items: [
+			'Python (pandas)',
+			'R',
+			'SQL (PostgreSQL, MySQL)',
+			'C/C++',
+			'Java',
+			'JavaScript',
+			'HTML/CSS',
+		],
+	},
+	{ group: 'Tools', items: ['Power BI', 'Excel', 'Git', 'VS Code', 'RStudio'] },
+];
 
 // titleLabel: the accented name makes screen readers say the noun, not the verb "resume".
 ---
@@ -40,10 +67,33 @@ const skills = ['Python', 'pandas', 'SQL', 'Tableau', 'Parquet', 'JavaScript', '
 <PageLayout
 	title="Resume"
 	titleLabel="Résumé"
-	description="Experience, education and skills of Daniel Stacy, data analyst."
-	intro="Data analyst with a computer science background."
+	description="Education, experience and skills of Daniel Stacy, graduate analyst."
+	intro="Graduate analyst with degrees in mathematics and statistics, and computer science."
 >
 	<div class="resume">
+		<section>
+			<h2 class="kicker">Education</h2>
+			{education.map((item) => (
+				<div class="entry">
+					<h3>{item.qualification}</h3>
+					<p class="meta">
+						{item.institution} · {item.result} · {item.dates}
+					</p>
+				</div>
+			))}
+		</section>
+
+		<section>
+			<h2 class="kicker">Awards</h2>
+			<ul class="awards">
+				{awards.map((award) => (
+					<li>
+						{award.name} <span class="meta">{award.years}</span>
+					</li>
+				))}
+			</ul>
+		</section>
+
 		<section>
 			<h2 class="kicker">Experience</h2>
 			{experience.map((job) => (
@@ -62,21 +112,20 @@ const skills = ['Python', 'pandas', 'SQL', 'Tableau', 'Parquet', 'JavaScript', '
 		</section>
 
 		<section>
-			<h2 class="kicker">Education</h2>
-			{education.map((item) => (
-				<div class="entry">
-					<h3>{item.qualification}</h3>
-					<p class="meta">
-						{item.institution} · {item.dates}
-					</p>
-				</div>
-			))}
+			<h2 class="kicker">Skills</h2>
+			<dl class="skills">
+				{skills.map(({ group, items }) => (
+					<div>
+						<dt>{group}</dt>
+						<dd>{items.join(' · ')}</dd>
+					</div>
+				))}
+			</dl>
 		</section>
 
-		<section>
-			<h2 class="kicker">Skills</h2>
-			<p class="skills">{skills.join(' · ')}</p>
-		</section>
+		<p class="more">
+			For examples of my work, see my <a href="/projects/">projects</a>.
+		</p>
 	</div>
 </PageLayout>
 
@@ -116,8 +165,42 @@ const skills = ['Python', 'pandas', 'SQL', 'Tableau', 'Parquet', 'JavaScript', '
 		margin-top: 0.3em;
 	}
 
+	.awards {
+		padding: 1.25rem 0 0;
+		list-style: none;
+	}
+
+	.awards li + li {
+		margin-top: 0.6em;
+	}
+
 	.skills {
+		display: grid;
+		gap: 0.75rem;
+		margin: 0;
 		padding-top: 1.25rem;
 		font-size: 1.05rem;
+	}
+
+	.skills dt {
+		font-family: var(--sans);
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--muted);
+	}
+
+	.skills dd {
+		margin: 0;
+	}
+
+	.more {
+		font-size: 1.05rem;
+	}
+
+	.more a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.15em;
 	}
 </style>
