@@ -23,40 +23,8 @@ interface Project {
 
 const repository = 'https://github.com/danielStacy/danielStacy.github.io';
 
-// Sample projects: replace with real ones before launch. The last one is real.
+// Newest first.
 const projects: Project[] = [
-	{
-		kind: 'Analysis',
-		title: 'Which suburbs became less affordable to rent?',
-		summary:
-			'Compares median weekly rent with household income across Greater Sydney, using the 2016 and 2021 Censuses, and maps where the gap widened.',
-		year: 2026,
-		tools: ['Python', 'pandas', 'GeoPandas'],
-		links: [{ label: 'Code on GitHub', href: 'https://github.com/' }],
-		data: [{ label: 'ABS Census', href: 'https://www.abs.gov.au/census' }],
-	},
-	{
-		kind: 'Dashboard',
-		title: 'Hospital waiting times by state',
-		summary:
-			'An interactive dashboard of elective surgery waiting times, filterable by state, procedure and year.',
-		year: 2026,
-		tools: ['Tableau', 'SQL'],
-		links: [{ label: 'Dashboard on Tableau Public', href: 'https://public.tableau.com/' }],
-		data: [
-			{ label: 'AIHW', href: 'https://www.aihw.gov.au/' },
-			{ label: 'ABS population estimates', href: 'https://www.abs.gov.au/' },
-		],
-	},
-	{
-		kind: 'Data pipeline',
-		title: 'Census DataPacks to tidy Parquet',
-		summary:
-			'A reproducible pipeline that turns the ABS Census DataPacks into tidy, documented Parquet files, ready for analysis.',
-		year: 2025,
-		tools: ['Python', 'pandas', 'Parquet'],
-		links: [{ label: 'Code on GitHub', href: 'https://github.com/' }],
-	},
 	{
 		kind: 'Website',
 		title: 'This website',
@@ -69,6 +37,21 @@ const projects: Project[] = [
 			{ label: 'Code on GitHub', href: repository },
 			{ label: 'Decision log', href: `${repository}/blob/main/docs/decisions.md` },
 		],
+	},
+	{
+		kind: 'Analysis',
+		title: 'Covid-19 measures and monthly deaths',
+		summary:
+			'A final-year statistics project, awarded a high distinction and written for a statistical audience. Tests which preventative measures were associated with monthly Covid-19 deaths in Brazil, Italy and Finland, using generalised linear models on a large, messy real-world dataset. More fully vaccinated people were associated with fewer deaths in Brazil and Italy, as was more testing in Finland.',
+		year: 2024,
+		tools: ['R', 'RStudio', 'R Markdown'],
+		links: [
+			// The type and size warn that the link opens a file rather than a page.
+			{ label: 'Report (PDF, 640 KB)', href: '/reports/covid-mortality-analysis.pdf' },
+			{ label: 'Slides (PDF, 245 KB)', href: '/reports/covid-mortality-analysis-slides.pdf' },
+			{ label: 'Code on GitHub', href: 'https://github.com/danielStacy/covid-mortality-analysis' },
+		],
+		data: [{ label: 'Our World in Data', href: 'https://ourworldindata.org/coronavirus' }],
 	},
 ];
 
